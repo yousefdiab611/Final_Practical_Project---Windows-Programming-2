@@ -1,0 +1,20 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace UniversityAssignment.Web.Models;
+
+public class Department
+{
+    public int Id { get; set; }
+
+    [Required]
+    [StringLength(100)]
+    public string Name { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100)]
+    public string Manager { get; set; } = string.Empty;
+
+    public ICollection<Course> Courses { get; set; } = new List<Course>();
+    public ICollection<Instructor> Instructors { get; set; } = new List<Instructor>();
+    public ICollection<Trainee> Trainees { get; set; } = new List<Trainee>();
+}

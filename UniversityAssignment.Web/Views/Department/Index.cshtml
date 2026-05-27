@@ -1,0 +1,40 @@
+@model IEnumerable<UniversityAssignment.Web.Models.Department>
+
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<section class="content-panel">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">Department Records</span>
+            <h2>Departments</h2>
+            <p>Manage department names and managers.</p>
+        </div>
+        <a class="btn btn-dark" href="@Url.Action("Create", "Department")">Create Department</a>
+    </div>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-modern">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Manager</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Manager</td>
+                        <td class="text-end">
+                            @Html.ActionLink("Edit", "Edit", new { id = item.Id }, new { @class = "btn btn-sm btn-dark" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

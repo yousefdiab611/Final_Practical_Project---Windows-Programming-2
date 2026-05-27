@@ -1,0 +1,39 @@
+@model UniversityAssignment.Web.Models.Instructor
+
+@{
+    ViewData["Title"] = "Instructor Details";
+}
+
+<section class="content-panel">
+    <span class="eyebrow">Assignment 1</span>
+    <h2>@Model.Name</h2>
+    <p class="mb-4">Detailed view for the selected instructor.</p>
+
+    <div class="detail-grid">
+        <div class="detail-card">
+            <span>Image</span>
+            <strong>@Model.Imag</strong>
+        </div>
+        <div class="detail-card">
+            <span>Salary</span>
+            <strong>@Model.Salary.ToString("C")</strong>
+        </div>
+        <div class="detail-card">
+            <span>Address</span>
+            <strong>@Model.Address</strong>
+        </div>
+        <div class="detail-card">
+            <span>Department</span>
+            <strong>@(Model.Department?.Name ?? "-")</strong>
+        </div>
+        <div class="detail-card">
+            <span>Course</span>
+            <strong>@(Model.Course?.Name ?? "-")</strong>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        @Html.ActionLink("Edit Instructor", "Edit", new { id = Model.Id }, new { @class = "btn btn-dark" })
+        @Html.ActionLink("Back To Index", "Index", null, new { @class = "btn btn-outline-dark" })
+    </div>
+</section>

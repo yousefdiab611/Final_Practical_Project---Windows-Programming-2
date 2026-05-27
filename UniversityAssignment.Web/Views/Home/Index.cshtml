@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Overview";
+}
+
+<section class="hero-panel mb-4">
+    <div class="hero-copy">
+        <span class="eyebrow">ASP.NET Core MVC + EF Core</span>
+        <h1>University management dashboard with clean CRUD workflows.</h1>
+        <p>
+            Manage instructors, departments, courses, and trainees using strongly typed Razor views
+            built with traditional HTML Helpers and a Code-First EF Core database.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-dark btn-lg" href="@Url.Action("Index", "Instructor")">Open Instructors</a>
+            <a class="btn btn-outline-dark btn-lg" href="@Url.Action("Create", "Department")">Create Department</a>
+        </div>
+    </div>
+    <div class="hero-stats">
+        <div class="stat-card">
+            <span class="stat-label">Architecture</span>
+            <strong>ASP.NET Core MVC</strong>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">ORM</span>
+            <strong>Entity Framework Core</strong>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Database</span>
+            <strong>SQLite Code-First</strong>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="entity-card">
+            <span class="entity-chip">Instructor</span>
+            <h3>Search, inspect, and update instructor data.</h3>
+            <p>Includes search by name, details page, create form, and edit form.</p>
+            <a href="@Url.Action("Index", "Instructor")">Go to module</a>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="entity-card">
+            <span class="entity-chip">Department</span>
+            <h3>Keep departments and managers organized.</h3>
+            <p>Create and edit departments with validation-ready helper forms.</p>
+            <a href="@Url.Action("Index", "Department")">Go to module</a>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="entity-card">
+            <span class="entity-chip">Course</span>
+            <h3>Track course degree thresholds and hours.</h3>
+            <p>Foreign-key dropdowns connect each course to its department.</p>
+            <a href="@Url.Action("Index", "Course")">Go to module</a>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="entity-card">
+            <span class="entity-chip">Trainee</span>
+            <h3>Register trainees and their departments clearly.</h3>
+            <p>Simple create and edit flow with department assignment.</p>
+            <a href="@Url.Action("Index", "Trainee")">Go to module</a>
+        </div>
+    </div>
+</section>
